@@ -1,7 +1,7 @@
 # Dr. Bouchra El Berhichi — Master Design System
 
 **Phase:** 1 — Design intelligence and creative direction  
-**Status:** Approved design foundation for later implementation  
+**Status:** Proposed design foundation — awaiting final approval  
 **Product:** French-language, one-page medical showcase for a physical specialist clinic in Inezgane, Morocco
 
 ## Product and experience contract
@@ -9,6 +9,16 @@
 This is an informational website for patients, families, referred visitors, and healthcare professionals. Its jobs are to identify the doctor and her specialties, present the approved practice information, build familiarity with the clinic, and make contact or directions easy to find. The next step is an offline contact with the clinic; the site itself does not provide booking, consultation, diagnosis, accounts, or health-data collection.
 
 Treat `src/utils/utils.ts` as the content source of truth. Reuse its approved strings, arrays, links, contact values, and image references through imports. Change their visual hierarchy and presentation only; do not duplicate, invent, or silently rewrite medical or professional information.
+
+## Project governance and skill responsibilities
+
+The approved project brief, content in `utils.ts`, and visual decisions in this `MASTER.md` define the project. Skills provide specialist guidance; none of them supplies a template or overrides the project’s identity, audience, content, or scope.
+
+- **UI UX Pro Max:** use for design intelligence, healthcare UX patterns, typography/color research, landing-page composition, and design-system recommendations. Evaluate each result against this clinic and keep the approved visual identity unless the owner approves a change.
+- **Frontend UI Engineering:** use for React architecture, semantic structure, responsive behavior, accessibility, performance, and implementation quality. It guides how the approved design is built; it does not select a replacement art direction.
+- **Emil Kowalski skills:** select only the relevant motion or interaction skill for the task. Use them to decide whether motion helps, then to shape and refine an approved interaction. Keep the site’s motion restrained and useful.
+
+Apply professional judgment when a skill recommendation conflicts with this system. Preserve the approved choice, explain any important deviation and its reason, and ask for approval before changing the palette, typography, art direction, content meaning, or project scope.
 
 ## 1. Creative direction and design principles
 
@@ -95,7 +105,7 @@ On phones, section spacing is usually 56–72px. On wider screens, use 80–112p
 - **Reading measure:** 60–70ch for prose; shorter measures for captions and supporting notes.
 - **Breakpoints:** 640px, 768px, 1024px, and 1280px. These are layout transitions, not fixed device assumptions.
 - **Navigation:** one clear horizontal row on larger screens; a compact, labelled, keyboard-operable menu on narrow screens. Keep all approved anchor destinations reachable. If the header is sticky, anchor targets need enough scroll offset so headings are not covered.
-- **Hero:** a balanced editorial composition with concise identity and location copy beside a prominent real clinic image on desktop. Stack the identity before the photograph on small screens. Keep contact and directions actions visible without turning the hero into a booking funnel.
+- **Hero:** keep the approved desktop composition unchanged: concise identity and location copy beside a prominent real clinic image. On small screens, make the clinic photograph the main visual element and overlap its lower edge with an opaque identity panel. Keep the doctor’s name, both specialties, and location clearly readable with sufficient contrast; position the panel so it does not obscure important photographic context. Keep contact and directions actions visible without turning the hero into a booking funnel.
 - **Specialties:** present pneumology and allergology as two distinct, easy-to-scan groups. Use clear headings, short approved descriptions, and readable service/examination lists. Stack groups on narrow screens; do not compress the details into tiny cards.
 - **Doctor profile:** use the approved professional background with a simple vertical or grouped reading order. Preserve its meaning and avoid decorative credential badges.
 - **Clinic:** vary image size and placement to create an editorial gallery. A larger lead image with smaller supporting images is preferred to a carousel or repetitive equal-card grid.
@@ -174,6 +184,19 @@ Motion should explain a state change, confirm an action, or preserve spatial con
 - [ ] Ensure reduced-motion settings remove nonessential motion and that no content depends on animation.
 - [ ] Keep the site informational: no online booking interface, telemedicine, diagnosis, patient account, patient data form, or medical-record feature.
 - [ ] Add no library or animation unless a later implementation requirement justifies it.
+
+## Incremental implementation and review gate
+
+Implementation proceeds one component at a time. Complete and review a component before starting another; do not bundle multiple components or major visual decisions into one iteration.
+
+For each component:
+
+1. Keep the approved palette, typography, art direction, and source content intact. Apply responsive, semantic, keyboard, reduced-motion, and performance requirements from the start.
+2. Render the component in the running site and inspect its actual appearance on a phone-sized viewport (375px) and a desktop viewport (1440px). Check the relevant intermediate breakpoints when the layout changes.
+3. Report what was implemented and how it behaved on both viewports. Explain any meaningful deviation from a skill recommendation or this design system.
+4. Stop and wait for the owner’s feedback before beginning the next component or making another major design decision.
+
+Do not start implementation during this design-system phase. Treat approval of this foundation as approval of the direction, not automatic approval to build several components at once.
 
 ## Research references
 
