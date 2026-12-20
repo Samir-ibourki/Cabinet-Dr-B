@@ -12,7 +12,7 @@ import {
   Stethoscope,
   Wind,
 } from "lucide-react";
-import { AllergologyIcon, LungsIcon } from "../components/MedicalIcons";
+
 import photoMain from "../assets/img2.jpg";
 import photoA from "../assets/br.jpg";
 import photoB from "../assets/img3.jpg";
@@ -63,45 +63,45 @@ export const STEPS = [
 ];
 
 // Specialites
-export const SPECIALTIES = [
-  {
-    id: "pneumologie",
-    icon: LungsIcon,
-    title: "Pneumologie",
-    intro:
-      "Diagnostic et suivi des maladies de l'appareil respiratoire, de la toux qui dure aux maladies chroniques.",
-    items: [
-      "Asthme",
-      "BPCO",
-      "Toux chronique",
-      "Essoufflement",
-      "Apnée du sommeil",
-      "Sevrage tabagique",
-    ],
-    exams: [
-      "Spirométrie (EFR)",
-      "Oxymétrie",
-      "Test de marche",
-      "Polygraphie du sommeil",
-    ],
-  },
-  {
-    id: "allergologie",
-    icon: AllergologyIcon,
-    title: "Allergologie",
-    intro:
-      "Identifier ce qui déclenche vos réactions et mettre en place une prise en charge adaptée.",
-    items: [
-      "Rhinite allergique",
-      "Asthme allergique",
-      "Allergies alimentaires",
-      "Allergies médicamenteuses",
-      "Urticaire",
-      "Allergies aux piqûres",
-    ],
-    exams: ["Tests cutanés (prick tests)", "Bilan allergique"],
-  },
-];
+// export const SPECIALTIES = [
+//   {
+//     id: "pneumologie",
+//     icon: LungsIcon,
+//     title: "Pneumologie",
+//     intro:
+//       "Diagnostic et suivi des maladies de l'appareil respiratoire, de la toux qui dure aux maladies chroniques.",
+//     items: [
+//       "Asthme",
+//       "BPCO",
+//       "Toux chronique",
+//       "Essoufflement",
+//       "Apnée du sommeil",
+//       "Sevrage tabagique",
+//     ],
+//     exams: [
+//       "Spirométrie (EFR)",
+//       "Oxymétrie",
+//       "Test de marche",
+//       "Polygraphie du sommeil",
+//     ],
+//   },
+//   {
+//     id: "allergologie",
+//     icon: AllergologyIcon,
+//     title: "Allergologie",
+//     intro:
+//       "Identifier ce qui déclenche vos réactions et mettre en place une prise en charge adaptée.",
+//     items: [
+//       "Rhinite allergique",
+//       "Asthme allergique",
+//       "Allergies alimentaires",
+//       "Allergies médicamenteuses",
+//       "Urticaire",
+//       "Allergies aux piqûres",
+//     ],
+//     exams: ["Tests cutanés (prick tests)", "Bilan allergique"],
+//   },
+// ];
 
 export const respiratoryServices = [
   {
