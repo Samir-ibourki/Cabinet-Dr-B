@@ -1,108 +1,150 @@
-import { ArrowRight, Clock, MapPin } from "lucide-react";
-import bg from "../assets/hero.jpg";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import {
-  ADDRESS_LINES,
-  HOURS,
-  MAPS_DIRECTIONS,
-  WHATSAPP_MSG,
-  WHATSAPP_NUMBER,
-} from "../utils/utils";
+  ArrowRight,
+  Phone,
+  ShieldCheck,
+  Stethoscope,
+  Wind,
+} from "lucide-react";
+import bg from "../assets/bg.jpg";
+import { PHONE_TEL } from "../utils/utils";
 
-const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
-const weekdayHours = HOURS[0];
+const HIGHLIGHTS = [
+  { icon: Wind, label: "Spirométrie & EFR sur place" },
+  { icon: ShieldCheck, label: "Tests allergologiques" },
+  { icon: Stethoscope, label: "Asthme, BPCO & Apnée" },
+];
 
 export default function Hero() {
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out", duration: 0.9 },
+      });
+
+      // Background subtle settle
+      tl.fromTo(
+        ".hero-bg",
+        { scale: 1.07, opacity: 0.85 },
+        { scale: 1, opacity: 1, duration: 1.4, ease: "power2.out" },
+        0,
+      )
+        // Staggered content entrance
+        .from(
+          ".hero-stagger",
+          {
+            y: 28,
+            opacity: 0,
+            stagger: 0.12,
+            clearProps: "transform",
+          },
+          0.15,
+        )
+        // Bottom trust pills
+        .from(
+          ".hero-pill",
+          {
+            y: 18,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.7,
+            clearProps: "transform",
+          },
+          "-=0.45",
+        );
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={heroRef}
       id="accueil"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-canvas"
+      className="relative isolate flex min-h-svh w-full items-center overflow-hidden"
     >
-      {/* Background */}
+      {/* Background image */}
       <img
         src={bg}
         alt=""
-        width="2752"
-        height="1536"
         fetchPriority="high"
         aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] xl:object-[72%_center]"
+        className="hero-bg absolute inset-0 z-0 h-full w-full object-cover object-right lg:object-center"
       />
 
-    
+      {/* top navbar readability + Left-side soft scrim for text contrast */}
+      <div className="absolute inset-0 z-10 bg-linear-to-b from-[#173D55]/55 via-transparent to-transparent" />
+      <div className="absolute inset-0 z-10 bg-linear-to-r from-[#DCE6EC]/85 via-[#DCE6EC]/45 to-transparent lg:from-[#DCE6EC]/70 lg:via-[#DCE6EC]/25" />
 
-      {/* Content – higher placement, better balance */}
-      <div className="relative mx-auto flex w-full max-w-300 flex-1 flex-col justify-center px-5 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20 xl:px-12 xl:pt-32 xl:pb-24">
-        <div className="max-w-xl xl:max-w-lg">
-          {/* Specialty label */}
-          <p className="text-[13px] font-medium tracking-wide text-ink-secondary/90 sm:text-sm">
-            Pneumologie &amp; Allergologie · Inezgane
-          </p>
+      {/* Hero content */}
+      <div className="relative z-20 mx-auto w-full  lg:max-w-[80vw] px-6 pb-16 pt-32 sm:px-10 lg:px-6 lg:pt-6">
+        <div className="max-w-2xl">
+          {/* Glassmorphism specialty badge */}
+          <div className="hero-stagger inline-flex items-center gap-2.5 rounded-full border border-white/60 bg-white/45 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#173D55] shadow-xs backdrop-blur-md">
+            <span className="size-2 animate-pulse rounded-full bg-[#173D55]" />
+            Pneumologie &amp; Allergologie
+          </div>
 
-          {/* Hero name – one clear focal point */}
-          <h1 className="mt-4 text-[2.5rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:mt-5 sm:text-5xl xl:text-[3.5rem] xl:leading-[1.08]">
+          {/* Big impactful heading */}
+          <h1 className="hero-stagger mt-6 text-5xl font-bold leading-[1.06] tracking-tight text-[#173D55] sm:text-6xl lg:text-7xl">
             Dr Bouchra
-            <span className="block">El Berhichi</span>
+            <span className="block font-semibold text-[#173D55]/85">
+              El Berhichi
+            </span>
           </h1>
 
-          {/* Value prop – short and calm */}
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink-secondary sm:mt-6 sm:text-base sm:leading-relaxed">
-            Une écoute attentive, des examens sur place et des explications
-            claires pour votre santé respiratoire.
+          {/* Subtitle */}
+          <p className="hero-stagger mt-6 max-w-xl text-base leading-relaxed text-[#173D55]/85 sm:text-lg lg:text-xl">
+            Une écoute attentive, des examens respiratoires sur place et des
+            explications claires pour prendre soin de votre souffle au
+            quotidien.
           </p>
 
-          {/* Actions – primary first, secondary quiet */}
-          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
+          {/* CTA group */}
+          <div className="hero-stagger mt-9 flex flex-wrap items-center gap-4">
             <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-action px-6 text-[15px] font-semibold text-action-ink transition-colors duration-150 hover:bg-action-hover"
+              href={`tel:${PHONE_TEL}`}
+              className="group inline-flex h-13 items-center gap-2.5 rounded-full bg-[#173D55] px-7 text-sm font-semibold text-white shadow-lg shadow-[#173D55]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#123144] hover:shadow-xl"
             >
-              Prendre rendez-vous
+              <Phone
+                className="size-4 transition-transform duration-300 group-hover:rotate-12"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              Appeler le cabinet
+            </a>
+
+            <a
+              href="#specialites"
+              className="group inline-flex h-13 items-center gap-2 rounded-full border border-[#173D55]/20 bg-white/55 px-7 text-sm font-semibold text-[#173D55] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/80"
+            >
+              Nos spécialités
               <ArrowRight
-                className="size-4"
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
             </a>
-
-            <a
-              href={MAPS_DIRECTIONS}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border/80 bg-surface/60 px-5 text-[15px] font-medium text-ink backdrop-blur-sm transition-colors duration-150 hover:bg-surface"
-            >
-              <MapPin className="size-4" strokeWidth={1.5} aria-hidden="true" />
-              Itinéraire
-            </a>
           </div>
 
-          {/* Quiet meta – location + hours */}
-          <div className="mt-10 flex flex-col gap-3 border-t border-border/60 pt-6 text-[13px] text-ink-secondary sm:mt-12 sm:flex-row sm:items-center sm:gap-8 sm:pt-7">
-            <div className="flex items-start gap-2.5">
-              <MapPin
-                className="mt-0.5 size-3.5 shrink-0 text-ink-muted"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              <span>
-                {ADDRESS_LINES[0]}, Inezgane
-                <span className="block text-ink-muted">
-                  4ᵉ étage · avec ascenseur
-                </span>
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              <Clock
-                className="size-3.5 shrink-0 text-ink-muted"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              <span>
-                {weekdayHours.day} · {weekdayHours.time}
-              </span>
-            </div>
+          {/* Highlights / Trust strip to balance the lower-left space */}
+          <div className="mt-12 flex flex-wrap gap-3">
+            {HIGHLIGHTS.map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="hero-pill inline-flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/45 px-4 py-2.5 text-sm font-medium text-[#173D55] shadow-xs backdrop-blur-md"
+              >
+                <Icon
+                  className="size-4 shrink-0 text-[#173D55]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>{label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
