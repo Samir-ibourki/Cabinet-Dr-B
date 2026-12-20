@@ -81,7 +81,7 @@ export default function Specialites() {
             </span>
           </h2>
 
-          <p className="spec-header mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#173D55]/70 sm:text-lg">
+          <p className="spec-header mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#173D55]/70 sm:text-lg">
             Du diagnostic précis aux examens fonctionnels sur place, chaque
             consultation vise à comprendre vos symptômes et soulager durablement
             votre souffle.

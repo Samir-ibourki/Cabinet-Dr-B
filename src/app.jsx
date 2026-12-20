@@ -1,4 +1,5 @@
 import Apropos from "./components/Apropos.jsx";
+import Cabinet from "./components/Cabinet.jsx";
 import Hero from "./components/Hero.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Specialites from "./components/Specialites.jsx";
@@ -18,6 +19,7 @@ export default function App() {
       </main>
       <Specialites />
       <Apropos />
+      <Cabinet />
     </>
   );
 }

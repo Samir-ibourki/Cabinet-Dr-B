@@ -13,6 +13,11 @@ import {
   Wind,
 } from "lucide-react";
 
+import accueilImg from "../assets/br.jpg";
+import consultationImg from "../assets/img2.jpg";
+import examensImg from "../assets/img3.jpg";
+import receptionImg from "../assets/img1.jpg";
+
 import photoMain from "../assets/img2.jpg";
 import photoA from "../assets/br.jpg";
 import photoB from "../assets/img3.jpg";
@@ -140,20 +145,20 @@ export const respiratoryServices = [
 // A propos
 export const Steps = [
   {
-    title: "Expérience hospitalière",
-    places: [
-      "CHU de Dakar",
-      "CHU de Marrakech",
-      "Hôpitaux du Sud-Ouest de France",
-    ],
+    title: "Formations complémentaires",
+    places: ["Université Paris Cité", "Université de Lille"],
   },
   {
     title: "Formation en allergologie",
     places: ["Université Paris-Sorbonne"],
   },
   {
-    title: "Formations complémentaires",
-    places: ["Université Paris Cité", "Université de Lille"],
+    title: "Expérience hospitalière",
+    places: [
+      "CHU de Dakar",
+      "CHU de Marrakech",
+      "Hôpitaux du Sud-Ouest de France",
+    ],
   },
   {
     title: "Activité en cabinet",
@@ -198,6 +203,41 @@ export const moments = [
     text: "La prise en charge se construit selon vos besoins et votre parcours.",
   },
 ];
+export const CABINET_PHOTOS = [
+  {
+    id: "accueil",
+    image: accueilImg,
+    title: "Accueil chaleureux & salle d'attente lumineuse",
+    description:
+      "Un espace calme et confortable pensé pour vous accueillir dans les meilleures conditions dès votre arrivée.",
+    overlay: "from-[#112A3A]/90 via-[#112A3A]/30 to-transparent",
+  },
+  {
+    id: "consultation",
+    image: consultationImg,
+    title: "Cabinet de consultation & d'écoute médicale",
+    description:
+      "Un cadre confidentiel dédié à l'échange, à l'examen clinique et à l'explication claire de votre bilan.",
+    overlay: "from-[#173D55]/90 via-[#1E4E6E]/35 to-transparent",
+  },
+  {
+    id: "examens",
+    image: examensImg,
+    title: "Salle d'examens respiratoires & allergologiques",
+    description:
+      "Équipée pour réaliser spirométrie, oxymétrie et tests cutanés sur place en toute sécurité.",
+    overlay: "from-[#0F2A3A]/90 via-[#173D55]/30 to-transparent",
+  },
+  {
+    id: "reception",
+    image: receptionImg,
+    title: "Réception du cabinet à Inezgane",
+    description:
+      "Notre secrétariat vous oriente pour la prise de rendez-vous et la préparation de vos examens.",
+    overlay: "from-[#173D55]/90 via-[#173D55]/30 to-transparent",
+  },
+];
+
 export const photos = [
   { src: photoMain, alt: "Espace de consultation du cabinet" },
   { src: photoA, alt: "Espace d’accueil du cabinet" },
