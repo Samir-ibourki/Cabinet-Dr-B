@@ -101,7 +101,7 @@ export default function FAQ() {
             FAQ
           </div>
 
-          <h2 className="faq-head mt-5 text-3xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
+          <h2 className="faq-head mt-5 text-2xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
             Questions fréquentes{" "}
             <span className="text-[#173D55]/50">&amp; réponses claires</span>
           </h2>

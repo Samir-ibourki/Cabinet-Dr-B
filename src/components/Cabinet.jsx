@@ -123,12 +123,12 @@ export default function Cabinet() {
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
         {/* Centered Header matching Specialites section */}
         <div className="mx-auto max-w-5xl text-center">
-          <div className="cabinet-head inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/60">
+          <div className="faq-head inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/60">
             <span className="size-1.5 rounded-full bg-[#2C7DA0]" />
             Le Cabinet
           </div>
 
-          <h2 className="cabinet-head mt-5 text-3xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
+          <h2 className="cabinet-head mt-5 text-2xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
             Un cadre apaisant{" "}
             <span className="text-[#173D55]/50">&amp; équipé sur place</span>
           </h2>

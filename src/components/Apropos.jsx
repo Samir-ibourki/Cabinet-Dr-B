@@ -138,7 +138,7 @@ export default function Apropos() {
               médecin
             </div>
 
-            <h2 className="apropos-head mt-4 text-3xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
+            <h2 className="apropos-head mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
               Un parcours hospitalier,
               <span className="block">
                 <span className="bg-linear-to-r from-[#1A73E8] via-[#0EA5E9] to-[#22D3EE] bg-clip-text text-transparent">

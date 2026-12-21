@@ -74,7 +74,7 @@ export default function Specialites() {
             Spécialités médicales
           </div>
 
-          <h2 className="spec-header mt-5 text-3xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
+          <h2 className="spec-header mt-5 text-2xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
             Une prise en charge respiratoire
             <span className="block text-[#173D55]/50">
               et allergologique sur mesure

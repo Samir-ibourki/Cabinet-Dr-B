@@ -281,11 +281,11 @@ export const ADDRESS_LINES = [
 ];
 
 export const HOURS = [
-  { day: "Lundi – Vendredi", time: "09:00 – 18:00" },
-  { day: "Samedi", time: "09:00 – 13:00" },
+  { day: "Lundi – Vendredi", time: "08:30 – 17:00" },
+  { day: "Samedi", time: "09:00 – 12:00" },
   { day: "Dimanche", time: "Fermé" },
 ];
 
-export const MAPS_QUERY = "Inezgane, Maroc";
+export const MAPS_QUERY = "30.358739368847548, -9.527798962131529";
 export const MAPS_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&output=embed`;
 export const MAPS_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAPS_QUERY)}`;
