@@ -12,10 +12,16 @@ import {
   Stethoscope,
   Wind,
 } from "lucide-react";
-import { AllergologyIcon, LungsIcon } from "../components/MedicalIcons";
-import photoMain from "../assets/img2.jpg";
-import photoA from "../assets/br.jpg";
-import photoB from "../assets/img3.jpg";
+
+import accueilImg from "../assets/br.webp";
+import consultationImg from "../assets/img2.webp";
+import examensImg from "../assets/img3.webp";
+import receptionImg from "../assets/img1.webp";
+
+import photoMain from "../assets/img2.webp";
+import photoA from "../assets/br.webp";
+import photoB from "../assets/img3.webp";
+import { AllergologyIcon, LungsIcon } from "../components/Icons";
 
 // Navlinks
 export const navLinks = [
@@ -62,7 +68,7 @@ export const STEPS = [
   },
 ];
 
-// Specialites
+//Specialites
 export const SPECIALTIES = [
   {
     id: "pneumologie",
@@ -139,20 +145,20 @@ export const respiratoryServices = [
 // A propos
 export const Steps = [
   {
-    title: "Expérience hospitalière",
-    places: [
-      "CHU de Dakar",
-      "CHU de Marrakech",
-      "Hôpitaux du Sud-Ouest de France",
-    ],
+    title: "Formations complémentaires",
+    places: ["Université Paris Cité", "Université de Lille"],
   },
   {
     title: "Formation en allergologie",
     places: ["Université Paris-Sorbonne"],
   },
   {
-    title: "Formations complémentaires",
-    places: ["Université Paris Cité", "Université de Lille"],
+    title: "Expérience hospitalière",
+    places: [
+      "CHU de Dakar",
+      "CHU de Marrakech",
+      "Hôpitaux du Sud-Ouest de France",
+    ],
   },
   {
     title: "Activité en cabinet",
@@ -197,6 +203,41 @@ export const moments = [
     text: "La prise en charge se construit selon vos besoins et votre parcours.",
   },
 ];
+export const CABINET_PHOTOS = [
+  {
+    id: "accueil",
+    image: accueilImg,
+    title: "Accueil chaleureux & salle d'attente lumineuse",
+    description:
+      "Un espace calme et confortable pensé pour vous accueillir dans les meilleures conditions dès votre arrivée.",
+    overlay: "from-[#112A3A]/90 via-[#112A3A]/30 to-transparent",
+  },
+  {
+    id: "consultation",
+    image: consultationImg,
+    title: "Cabinet de consultation & d'écoute médicale",
+    description:
+      "Un cadre confidentiel dédié à l'échange, à l'examen clinique et à l'explication claire de votre bilan.",
+    overlay: "from-[#173D55]/90 via-[#1E4E6E]/35 to-transparent",
+  },
+  {
+    id: "examens",
+    image: examensImg,
+    title: "Salle d'examens respiratoires & allergologiques",
+    description:
+      "Équipée pour réaliser spirométrie, oxymétrie et tests cutanés sur place en toute sécurité.",
+    overlay: "from-[#0F2A3A]/90 via-[#173D55]/30 to-transparent",
+  },
+  {
+    id: "reception",
+    image: receptionImg,
+    title: "Réception du cabinet à Inezgane",
+    description:
+      "Notre secrétariat vous oriente pour la prise de rendez-vous et la préparation de vos examens.",
+    overlay: "from-[#173D55]/90 via-[#173D55]/30 to-transparent",
+  },
+];
+
 export const photos = [
   { src: photoMain, alt: "Espace de consultation du cabinet" },
   { src: photoA, alt: "Espace d’accueil du cabinet" },
@@ -240,11 +281,11 @@ export const ADDRESS_LINES = [
 ];
 
 export const HOURS = [
-  { day: "Lundi – Vendredi", time: "09:00 – 18:00" },
-  { day: "Samedi", time: "09:00 – 13:00" },
+  { day: "Lundi – Vendredi", time: "08:30 – 17:00" },
+  { day: "Samedi", time: "09:00 – 12:00" },
   { day: "Dimanche", time: "Fermé" },
 ];
 
-export const MAPS_QUERY = "Inezgane, Maroc";
+export const MAPS_QUERY = "30.358739368847548, -9.527798962131529";
 export const MAPS_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&output=embed`;
 export const MAPS_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAPS_QUERY)}`;
