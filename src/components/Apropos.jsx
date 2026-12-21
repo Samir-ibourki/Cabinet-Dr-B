@@ -51,83 +51,90 @@ export default function Apropos() {
   const pathRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // 1. Header entrance
-      gsap.from(".apropos-head", {
-        y: 26,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
+    const mm = gsap.matchMedia();
 
-      // 2. Curved SVG wave draw-on animation
-      const path = pathRef.current;
-      if (path) {
-        const length = path.getTotalLength();
-        gsap.set(path, {
-          strokeDasharray: length,
-          strokeDashoffset: length,
-        });
-
-        gsap.to(path, {
-          strokeDashoffset: 0,
-          duration: 1.5,
-          ease: "power2.inOut",
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.from(".apropos-head", {
+          y: 26,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "all",
           scrollTrigger: {
-            trigger: ".apropos-timeline",
+            trigger: sectionRef.current,
             start: "top 80%",
             once: true,
           },
         });
-      }
 
-      // 3. Hexagon nodes pop-in along the wave
-      gsap.from(".apropos-node", {
-        scale: 0.55,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.18,
-        ease: "back.out(1.7)",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".apropos-timeline",
-          start: "top 78%",
-          once: true,
-        },
-      });
+        const path = pathRef.current;
+        if (path) {
+          const length = path.getTotalLength();
+          gsap.set(path, {
+            strokeDasharray: length,
+            strokeDashoffset: length,
+          });
 
-      // 4. Step text & watermark numbers reveal
-      gsap.from(".apropos-step-content", {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.18,
-        delay: 0.15,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".apropos-timeline",
-          start: "top 78%",
-          once: true,
-        },
-      });
-    }, sectionRef);
+          gsap.to(path, {
+            strokeDashoffset: 0,
+            duration: 1.5,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: ".apropos-timeline",
+              start: "top 80%",
+              once: true,
+            },
+          });
+        }
 
-    return () => ctx.revert();
+        gsap.from(".apropos-node", {
+          scale: 0.55,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.18,
+          ease: "back.out(1.7)",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: ".apropos-timeline",
+            start: "top 78%",
+            once: true,
+          },
+        });
+
+        gsap.from(".apropos-step-content", {
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.18,
+          delay: 0.15,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: ".apropos-timeline",
+            start: "top 78%",
+            once: true,
+          },
+        });
+      },
+      sectionRef,
+    );
+
+    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
+
+    return () => {
+      clearTimeout(refreshId);
+      mm.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="apropos"
-      className="relative overflow-hidden bg-[#F5F8FA] py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-canvas py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
         {/* Top Row: Left Headline + Subtle Watermark / Intro */}

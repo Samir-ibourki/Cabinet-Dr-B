@@ -13,14 +13,14 @@ import {
   Wind,
 } from "lucide-react";
 
-import accueilImg from "../assets/br.jpg";
-import consultationImg from "../assets/img2.jpg";
-import examensImg from "../assets/img3.jpg";
-import receptionImg from "../assets/img1.jpg";
+import accueilImg from "../assets/br.webp";
+import consultationImg from "../assets/img2.webp";
+import examensImg from "../assets/img3.webp";
+import receptionImg from "../assets/img1.webp";
 
-import photoMain from "../assets/img2.jpg";
-import photoA from "../assets/br.jpg";
-import photoB from "../assets/img3.jpg";
+import photoMain from "../assets/img2.webp";
+import photoA from "../assets/br.webp";
+import photoB from "../assets/img3.webp";
 import { AllergologyIcon, LungsIcon } from "../components/Icons";
 
 // Navlinks

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Menu, Phone, X } from "lucide-react";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 import { navLinks, PHONE_TEL } from "../utils/utils";
 
 export default function Navbar() {
@@ -13,43 +13,49 @@ export default function Navbar() {
   const mobileMenuRef = useRef(null);
   const isFirstRender = useRef(true);
 
-  //  GSAP animation
+  // GSAP animation
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-      });
+    const mm = gsap.matchMedia();
 
-      tl.from(".nav-bar", {
-        y: -28,
-        opacity: 0,
-        duration: 0.75,
-        clearProps: "transform,opacity",
-      })
-        .from(
-          ".nav-item",
-          {
-            y: -10,
-            opacity: 0,
-            duration: 0.5,
-            stagger: 0.05,
-            clearProps: "transform,opacity",
-          },
-          "-=0.4",
-        )
-        .from(
-          ".nav-cta",
-          {
-            scale: 0.92,
-            opacity: 0,
-            duration: 0.45,
-            clearProps: "transform,opacity",
-          },
-          "-=0.35",
-        );
-    }, headerRef);
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+        });
 
-    return () => ctx.revert();
+        tl.from(".nav-bar", {
+          y: -28,
+          opacity: 0,
+          duration: 0.75,
+          clearProps: "transform,opacity",
+        })
+          .from(
+            ".nav-item",
+            {
+              y: -10,
+              opacity: 0,
+              duration: 0.5,
+              stagger: 0.05,
+              clearProps: "transform,opacity",
+            },
+            "-=0.4",
+          )
+          .from(
+            ".nav-cta",
+            {
+              scale: 0.92,
+              opacity: 0,
+              duration: 0.45,
+              clearProps: "transform,opacity",
+            },
+            "-=0.35",
+          );
+      },
+      headerRef,
+    );
+
+    return () => mm.revert();
   }, []);
 
   // GSAP open / close animation for mobile menu
@@ -57,10 +63,22 @@ export default function Navbar() {
     const menuEl = mobileMenuRef.current;
     if (!menuEl) return;
 
-    // Keep closed without animation on initial mount
     if (isFirstRender.current) {
       isFirstRender.current = false;
       gsap.set(menuEl, { display: "none" });
+      return;
+    }
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) {
+      gsap.set(menuEl, {
+        display: open ? "block" : "none",
+        opacity: 1,
+        clearProps: "transform",
+      });
       return;
     }
 

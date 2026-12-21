@@ -36,53 +36,58 @@ export default function Contact() {
   });
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-          once: true,
-        },
-      });
+    const mm = gsap.matchMedia();
 
-      tl.from(".contact-left", {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        clearProps: "all",
-      })
-        .from(
-          ".contact-form",
-          {
-            y: 30,
-            opacity: 0,
-            duration: 0.8,
-            clearProps: "all",
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            once: true,
           },
-          "-=0.55",
-        )
-        .from(
-          ".contact-map",
-          {
-            y: 24,
-            opacity: 0,
-            duration: 0.75,
-            clearProps: "all",
-          },
-          "-=0.45",
-        );
-    }, sectionRef);
+        });
+
+        tl.from(".contact-left", {
+          y: 26,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          clearProps: "all",
+        })
+          .from(
+            ".contact-form",
+            {
+              y: 30,
+              opacity: 0,
+              duration: 0.8,
+              clearProps: "all",
+            },
+            "-=0.55",
+          )
+          .from(
+            ".contact-map",
+            {
+              y: 24,
+              opacity: 0,
+              duration: 0.75,
+              clearProps: "all",
+            },
+            "-=0.45",
+          );
+      },
+      sectionRef,
+    );
 
     const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
 
     return () => {
       clearTimeout(refreshId);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -113,7 +118,7 @@ export default function Contact() {
     >
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
         {/* Outer Reference Container */}
-        <div className="rounded-4xl border border-[#173D55]/6 bg-[#F4F7F9] p-5 sm:p-10 lg:p-14">
+        <div className="rounded-4xl border border-[#173D55]/6 bg-surface-ice p-5 sm:p-10 lg:p-14">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* left*/}
             <div className="flex flex-col gap-7 lg:col-span-6">
@@ -153,7 +158,7 @@ export default function Contact() {
               </div>
 
               {/* ky-blue */}
-              <div className="contact-left relative overflow-hidden rounded-3xl bg-[#DDF0FA] p-6 sm:p-7">
+              <div className="contact-left relative overflow-hidden rounded-3xl bg-surface-sky p-6 sm:p-7">
                 {/* Subtle decorative background circles */}
                 <div
                   aria-hidden="true"
@@ -207,7 +212,7 @@ export default function Contact() {
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
                       href={`tel:${PHONE_TEL}`}
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#173D55] px-5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#112A3A]"
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#173D55] px-5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-action-hover"
                     >
                       <Phone className="size-4" strokeWidth={1.75} />
                       <span>Appeler le cabinet</span>
@@ -342,7 +347,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#173D55] px-7 text-sm font-semibold text-white shadow-md shadow-[#173D55]/15 transition-colors duration-200 hover:bg-[#112A3A]"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#173D55] px-7 text-sm font-semibold text-white shadow-md shadow-[#173D55]/15 transition-colors duration-200 hover:bg-action-hover"
                 >
                   <Send className="size-4" strokeWidth={2} />
                   Envoyer le message sur WhatsApp

@@ -16,44 +16,59 @@ export default function Cabinet() {
 
   // GSAP
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".cabinet-head", {
-        y: 24,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
+    const mm = gsap.matchMedia();
 
-      gsap.from(".cabinet-grid-item", {
-        y: 32,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".cabinet-grid",
-          start: "top 82%",
-          once: true,
-        },
-      });
-    }, sectionRef);
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.from(".cabinet-head", {
+          y: 24,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
 
-    return () => ctx.revert();
+        gsap.from(".cabinet-grid-item", {
+          y: 32,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: ".cabinet-grid",
+            start: "top 82%",
+            once: true,
+          },
+        });
+      },
+      sectionRef,
+    );
+
+    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
+
+    return () => {
+      clearTimeout(refreshId);
+      mm.revert();
+    };
   }, []);
 
   // Lightbox keyboard navigation & GSAP pop-in
   useEffect(() => {
     if (activeIndex === null) return;
 
-    if (modalRef.current) {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (modalRef.current && !reduceMotion) {
       gsap.fromTo(
         modalRef.current,
         { scale: 0.96, opacity: 0 },
@@ -84,7 +99,7 @@ export default function Cabinet() {
       key={item.id}
       type="button"
       onClick={() => setActiveIndex(index)}
-      className="cabinet-grid-item group relative aspect-16/10 w-full overflow-hidden rounded-3xl bg-[#F4F7F9] text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173D55]"
+      className="cabinet-grid-item group relative aspect-16/10 w-full overflow-hidden rounded-3xl bg-surface-ice text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173D55]"
     >
       <img
         src={item.image}
@@ -123,7 +138,7 @@ export default function Cabinet() {
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
         {/* Centered Header matching Specialites section */}
         <div className="mx-auto max-w-5xl text-center">
-          <div className="faq-head inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/60">
+          <div className="cabinet-head inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/60">
             <span className="size-1.5 rounded-full bg-[#2C7DA0]" />
             Le Cabinet
           </div>
@@ -163,7 +178,7 @@ export default function Cabinet() {
 
               <a
                 href={`tel:${PHONE_TEL}`}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#173D55]/15 bg-[#F4F7F9] px-5 text-sm font-semibold text-[#173D55] transition-colors duration-200 hover:bg-[#E6F1F6]"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#173D55]/15 bg-surface-ice px-5 text-sm font-semibold text-[#173D55] transition-colors duration-200 hover:bg-surface-tint"
               >
                 <Phone className="size-4" strokeWidth={1.75} />
                 Prendre RDV
@@ -201,7 +216,7 @@ export default function Cabinet() {
             </button>
 
             {/* Image container */}
-            <div className="relative aspect-16/10 w-full bg-[#112A3A]">
+            <div className="relative aspect-16/10 w-full bg-action-hover">
               <img
                 src={activePhoto.image}
                 alt={activePhoto.title}

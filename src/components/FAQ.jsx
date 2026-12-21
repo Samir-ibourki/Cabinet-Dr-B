@@ -23,55 +23,59 @@ export default function FAQ() {
   const [question, setQuestion] = useState("");
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 88%",
-          once: true,
-        },
-      });
+    const mm = gsap.matchMedia();
 
-      tl.from(".faq-head", {
-        y: 24,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        clearProps: "all",
-      })
-        .from(
-          ".faq-item",
-          {
-            y: 22,
-            opacity: 0,
-            duration: 0.6,
-            stagger: 0.07,
-            clearProps: "all",
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 88%",
+            once: true,
           },
-          "-=0.45",
-        )
-        .from(
-          ".faq-side",
-          {
-            y: 24,
-            opacity: 0,
-            duration: 0.7,
-            clearProps: "all",
-          },
-          "-=0.5",
-        );
-    }, sectionRef);
+        });
 
-    // Recalculate trigger positions after lazy images / layout settle
+        tl.from(".faq-head", {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          clearProps: "all",
+        })
+          .from(
+            ".faq-item",
+            {
+              y: 22,
+              opacity: 0,
+              duration: 0.6,
+              stagger: 0.07,
+              clearProps: "all",
+            },
+            "-=0.45",
+          )
+          .from(
+            ".faq-side",
+            {
+              y: 24,
+              opacity: 0,
+              duration: 0.7,
+              clearProps: "all",
+            },
+            "-=0.5",
+          );
+      },
+      sectionRef,
+    );
+
     const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
 
     return () => {
       clearTimeout(refreshId);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
-
   const handlePrev = () => {
     setOpenIndex((prev) =>
       prev === null ? 0 : (prev - 1 + FAQS.length) % FAQS.length,
@@ -91,7 +95,7 @@ export default function FAQ() {
     <section
       ref={sectionRef}
       id="faq"
-      className="relative overflow-hidden bg-[#F5F8FA] py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-canvas py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
         {/* Centered Header */}
@@ -200,7 +204,7 @@ export default function FAQ() {
           {/* Right: Ask Box with Perfect Centered Circle */}
           <div className="faq-side flex flex-col items-center rounded-3xl border border-[#173D55]/6 bg-white p-8 text-center shadow-[0_12px_36px_rgba(23,61,85,0.06)] sm:p-10 lg:col-span-5">
             {/* Perfect Circle + Centered "?" */}
-            <div className="flex size-28 items-center justify-center rounded-full bg-[#E6F1F6] ring-8 ring-[#F5F8FA]">
+            <div className="flex size-28 items-center justify-center rounded-full bg-surface-tint ring-8 ring-[#F5F8FA]">
               <span className="select-none bg-linear-to-b from-[#0EA5E9] to-[#173D55] bg-clip-text text-6xl font-extrabold leading-none text-transparent">
                 ?
               </span>

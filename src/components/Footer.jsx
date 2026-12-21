@@ -32,27 +32,33 @@ export default function Footer() {
   const footerRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".footer-reveal", {
-        y: 22,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "all",
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: "top 90%",
-          once: true,
-        },
-      });
-    }, footerRef);
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.from(".footer-reveal", {
+          y: 22,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 90%",
+            once: true,
+          },
+        });
+      },
+      footerRef,
+    );
 
     const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
 
     return () => {
       clearTimeout(refreshId);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 
@@ -63,7 +69,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden rounded-t-4xl bg-[#112A3A] text-white sm:rounded-t-[3rem]"
+      className="relative overflow-hidden rounded-t-4xl bg-action-hover text-white sm:rounded-t-[3rem]"
     >
       {/* Subtle ambient glow */}
       <div
@@ -75,7 +81,7 @@ export default function Footer() {
         {/* Top Quick-CTA Glass Card */}
         <div className="footer-reveal flex flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-white/6 p-6 backdrop-blur-md sm:p-8 lg:flex-row lg:items-center">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A8D5E5]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-sky">
               Cabinet de Pneumologie &amp; Allergologie
             </p>
             <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
@@ -90,7 +96,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={`tel:${PHONE_TEL}`}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#A8D5E5] px-6 text-sm font-semibold text-[#112A3A] transition-colors duration-200 hover:bg-white"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-sky px-6 text-sm font-semibold text-action-hover transition-colors duration-200 hover:bg-white"
             >
               <Phone className="size-4" strokeWidth={2} />
               <span>{PHONE_LABEL}</span>
@@ -103,7 +109,7 @@ export default function Footer() {
               className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/20"
             >
               <MessageCircle
-                className="size-4 text-[#A8D5E5]"
+                className="size-4 text-accent-sky"
                 strokeWidth={2}
               />
               WhatsApp
@@ -138,7 +144,7 @@ export default function Footer() {
 
           {/* Navigation Column */}
           <div className="footer-reveal lg:col-span-2">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A8D5E5]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-sky">
               Navigation
             </h4>
             <ul className="mt-4 space-y-2.5">
@@ -157,7 +163,7 @@ export default function Footer() {
 
           {/* Opening Hours Column */}
           <div className="footer-reveal lg:col-span-3">
-            <h4 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#A8D5E5]">
+            <h4 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-sky">
               <Clock className="size-3.5" />
               Horaires
             </h4>
@@ -176,7 +182,7 @@ export default function Footer() {
 
           {/* Address & Map Link Column */}
           <div className="footer-reveal lg:col-span-3">
-            <h4 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#A8D5E5]">
+            <h4 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-sky">
               <MapPin className="size-3.5" />
               Adresse du cabinet
             </h4>
@@ -190,7 +196,7 @@ export default function Footer() {
               href={MAPS_DIRECTIONS}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A8D5E5] transition-colors duration-200 hover:text-white"
+              className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-sky transition-colors duration-200 hover:text-white"
             >
               <span>Voir l&apos;itinéraire</span>
               <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

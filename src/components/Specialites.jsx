@@ -10,54 +10,62 @@ export default function Specialites() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header reveal
-      gsap.from(".spec-header", {
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
+    const mm = gsap.matchMedia();
 
-      // Main 2 Bento cards reveal
-      gsap.from(".spec-card", {
-        y: 36,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.16,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".spec-grid",
-          start: "top 82%",
-          once: true,
-        },
-      });
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.from(".spec-header", {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
 
-      // Bottom 3-card Bento strip reveal
-      gsap.from(".spec-mini-card", {
-        y: 24,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".spec-mini-grid",
-          start: "top 88%",
-          once: true,
-        },
-      });
-    }, sectionRef);
+        gsap.from(".spec-card", {
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.16,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: ".spec-grid",
+            start: "top 82%",
+            once: true,
+          },
+        });
 
-    return () => ctx.revert();
+        gsap.from(".spec-mini-card", {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: ".spec-mini-grid",
+            start: "top 88%",
+            once: true,
+          },
+        });
+      },
+      sectionRef,
+    );
+
+    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
+
+    return () => {
+      clearTimeout(refreshId);
+      mm.revert();
+    };
   }, []);
 
   return (
@@ -94,7 +102,7 @@ export default function Specialites() {
               className="group inline-flex items-center gap-3 rounded-full bg-[#173D55] py-2 pl-6 pr-2 text-sm font-semibold text-white shadow-md shadow-[#173D55]/15 transition-colors duration-200 hover:bg-[#123144]"
             >
               <span>Prendre rendez-vous</span>
-              <span className="inline-flex size-9 items-center justify-center rounded-full bg-[#A8D5E5] text-[#173D55] transition-transform duration-300 group-hover:rotate-45">
+              <span className="inline-flex size-9 items-center justify-center rounded-full bg-accent-sky text-[#173D55] transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight className="size-4" strokeWidth={2} />
               </span>
             </a>
@@ -102,7 +110,7 @@ export default function Specialites() {
         </div>
 
         {/* outer */}
-        <div className="spec-grid mt-14 rounded-4xl border border-[#173D55]/6 bg-[#F4F7F9] p-3 sm:mt-16 sm:p-4">
+        <div className="spec-grid mt-14 rounded-4xl border border-[#173D55]/6 bg-surface-ice p-3 sm:mt-16 sm:p-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {SPECIALTIES.map((spec, index) => {
               const Icon = spec.icon;
@@ -120,14 +128,14 @@ export default function Specialites() {
                       <div
                         className={`inline-flex size-13 items-center justify-center rounded-2xl ${
                           isFirst
-                            ? "bg-[#E6F1F6] text-[#173D55]"
+                            ? "bg-surface-tint text-[#173D55]"
                             : "bg-[#173D55] text-white"
                         }`}
                       >
                         <Icon className="size-6" aria-hidden="true" />
                       </div>
 
-                      <span className="rounded-full bg-[#F4F7F9] px-3.5 py-1 text-xs font-semibold tracking-wider text-[#173D55]/50">
+                      <span className="rounded-full bg-surface-ice px-3.5 py-1 text-xs font-semibold tracking-wider text-[#173D55]/50">
                         0{index + 1}
                       </span>
                     </div>
@@ -149,7 +157,7 @@ export default function Specialites() {
                         {spec.items.map((item) => (
                           <li
                             key={item}
-                            className="rounded-full border border-[#173D55]/8 bg-[#F4F7F9] px-3.5 py-1.5 text-sm font-medium text-[#173D55] transition-colors duration-200 hover:border-[#2C7DA0]/30 hover:bg-[#E6F1F6]"
+                            className="rounded-full border border-[#173D55]/8 bg-surface-ice px-3.5 py-1.5 text-sm font-medium text-[#173D55] transition-colors duration-200 hover:border-[#2C7DA0]/30 hover:bg-surface-tint"
                           >
                             {item}
                           </li>
@@ -159,7 +167,7 @@ export default function Specialites() {
                   </div>
 
                   {/* Exams nested bento sub-card */}
-                  <div className="mt-8 rounded-2xl bg-[#F4F7F9] p-5 sm:p-6">
+                  <div className="mt-8 rounded-2xl bg-surface-ice p-5 sm:p-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#173D55]/55">
                       Examens réalisés au cabinet
                     </p>
@@ -192,7 +200,7 @@ export default function Specialites() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-white/75">
                   Plateau technique
                 </span>
-                <Sparkles className="size-4 text-[#A8D5E5]" />
+                <Sparkles className="size-4 text-accent-sky" />
               </div>
               <div className="mt-6">
                 <p className="text-3xl font-semibold tracking-tight">
@@ -224,13 +232,13 @@ export default function Specialites() {
             {/* Dark CTA bento card */}
             <a
               href={`tel:${PHONE_TEL}`}
-              className="spec-mini-card group flex flex-col justify-between rounded-3xl bg-[#112A3A] p-6 text-white transition-colors duration-300 hover:bg-[#173D55] sm:p-7"
+              className="spec-mini-card group flex flex-col justify-between rounded-3xl bg-action-hover p-6 text-white transition-colors duration-300 hover:bg-[#173D55] sm:p-7"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-white/65">
                   Consultation rapide
                 </span>
-                <span className="inline-flex size-9 items-center justify-center rounded-full bg-white/10 text-[#A8D5E5] transition-transform duration-300 group-hover:scale-110">
+                <span className="inline-flex size-9 items-center justify-center rounded-full bg-white/10 text-accent-sky transition-transform duration-300 group-hover:scale-110">
                   <Phone className="size-4" strokeWidth={1.75} />
                 </span>
               </div>
@@ -243,7 +251,7 @@ export default function Specialites() {
                     Adultes &amp; enfants sur RDV
                   </p>
                 </div>
-                <ArrowUpRight className="size-5 shrink-0 text-[#A8D5E5] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="size-5 shrink-0 text-accent-sky transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </a>
           </div>

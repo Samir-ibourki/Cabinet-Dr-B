@@ -7,7 +7,7 @@ import {
   Stethoscope,
   Wind,
 } from "lucide-react";
-import bg from "../assets/bg.jpg";
+import bg from "../assets/bg.webp";
 import { PHONE_TEL } from "../utils/utils";
 
 const HIGHLIGHTS = [
@@ -20,44 +20,47 @@ export default function Hero() {
   const heroRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out", duration: 0.9 },
-      });
+    const mm = gsap.matchMedia();
 
-      // Background subtle settle
-      tl.fromTo(
-        ".hero-bg",
-        { scale: 1.07, opacity: 0.85 },
-        { scale: 1, opacity: 1, duration: 1.4, ease: "power2.out" },
-        0,
-      )
-        // Staggered content entrance
-        .from(
-          ".hero-stagger",
-          {
-            y: 28,
-            opacity: 0,
-            stagger: 0.12,
-            clearProps: "transform",
-          },
-          0.15,
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out", duration: 0.9 },
+        });
+
+        tl.fromTo(
+          ".hero-bg",
+          { scale: 1.07, opacity: 0.85 },
+          { scale: 1, opacity: 1, duration: 1.4, ease: "power2.out" },
+          0,
         )
-        // Bottom trust pills
-        .from(
-          ".hero-pill",
-          {
-            y: 18,
-            opacity: 0,
-            stagger: 0.08,
-            duration: 0.7,
-            clearProps: "transform",
-          },
-          "-=0.45",
-        );
-    }, heroRef);
+          .from(
+            ".hero-stagger",
+            {
+              y: 28,
+              opacity: 0,
+              stagger: 0.12,
+              clearProps: "all",
+            },
+            0.15,
+          )
+          .from(
+            ".hero-pill",
+            {
+              y: 18,
+              opacity: 0,
+              stagger: 0.08,
+              duration: 0.7,
+              clearProps: "all",
+            },
+            "-=0.45",
+          );
+      },
+      heroRef,
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

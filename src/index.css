@@ -3,7 +3,7 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale: 5 steps, even sizes, line-heights on the 4px grid */
+  /* Type scale: kept for Navbar & typography utilities */
   --text-label: 14px;
   --text-label--line-height: 20px;
   --text-body: 16px;
@@ -15,28 +15,36 @@
   --text-hero: 60px;
   --text-hero--line-height: 64px;
 
-  /* Neutral surfaces and ink, brand blue reserved for the single primary action */
-  --color-canvas: #F5F1E8;
-  --color-surface: #FFFEFC;
-  --color-border: #E5E1D8;
-  --color-ink: #1C1C1A;
-  --color-ink-secondary: #5B5F5A;
-  --color-ink-muted: #8A8D86;
-  --color-action: #173D55;
-  --color-action-hover: #113246;
-  --color-action-ink: #FFFEFC;
-  --color-focus: #173D55;
+  /* Medical Ice-Blue & Navy Palette (synced with all sections) */
+  --color-canvas: #f5f8fa;
+  --color-surface: #ffffff;
+  --color-surface-ice: #f4f7f9;
+  --color-surface-tint: #e6f1f6;
+  --color-surface-sky: #ddf0fa;
+  --color-border: #dce6ec;
 
-  --radius-control: 8px;
-  --radius-panel: 12px;
+  --color-ink: #173d55;
+  --color-ink-secondary: #466579;
+  --color-ink-muted: #7a93a3;
 
-  --shadow-panel: 0 24px 48px -24px rgb(28 28 26 / 0.28);
+  --color-action: #173d55;
+  --color-action-hover: #112a3a;
+  --color-action-ink: #ffffff;
+  --color-accent: #2c7da0;
+  --color-accent-bright: #0ea5e9;
+  --color-accent-sky: #a8d5e5;
+  --color-focus: #2c7da0;
+
+  --radius-control: 9999px;
+  --radius-panel: 24px;
+
+  --shadow-panel: 0 12px 36px rgba(23, 61, 85, 0.08);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
