@@ -15,18 +15,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STEP_ICONS = [Building2, GraduationCap, Award, Stethoscope];
 
-// Desktop top-padding offsets so each 56px hexagon center sits right on the SVG wave
 const STEP_OFFSET_CLASSES = [
-  "lg:pt-[177px]", // Node 1 center: y = 205 / 260
-  "lg:pt-[120px]", // Node 2 center: y = 148 / 260
-  "lg:pt-[74px]", // Node 3 center: y = 102 / 260
-  "lg:pt-[18px]", // Node 4 center: y = 46 / 260
+  "lg:pt-[177px]",
+  "lg:pt-[120px]",
+  "lg:pt-[74px]",
+  "lg:pt-[18px]",
 ];
 
 function HexagonNode({ Icon }) {
   return (
-    <div className="apropos-node relative z-10 inline-flex size-14 items-center justify-center drop-shadow-[0_12px_24px_rgba(14,165,233,0.28)]">
-      {/* Soft rounded hexagon SVG */}
+    <div className="apropos-node relative z-10 inline-flex size-14 items-center justify-center drop-shadow-[0_12px_24px_rgba(44,125,160,0.24)]">
       <svg
         viewBox="0 0 64 64"
         className="absolute inset-0 size-full text-white"
@@ -38,7 +36,7 @@ function HexagonNode({ Icon }) {
         />
       </svg>
       <Icon
-        className="relative z-10 size-5 text-[#1A73E8]"
+        className="relative z-10 size-5 text-[#2C7DA0]"
         strokeWidth={2}
         aria-hidden="true"
       />
@@ -137,18 +135,18 @@ export default function Apropos() {
       className="relative overflow-hidden bg-canvas py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
-        {/* Top Row: Left Headline + Intro */}
+        {/* Top Row */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="apropos-head inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/55">
-              <span className="size-1.5 rounded-full bg-[#1A73E8]" />À propos du
+            <div className="apropos-head inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/70">
+              <span className="size-1.5 rounded-full bg-[#2C7DA0]" />À propos du
               médecin
             </div>
 
             <h2 className="apropos-head mt-4 text-2xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
               Un parcours hospitalier,
               <span className="block">
-                <span className="bg-linear-to-r from-[#1A73E8] via-[#0EA5E9] to-[#22D3EE] bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-[#173D55] to-[#2C7DA0] bg-clip-text text-transparent">
                   expertise et écoute
                 </span>{" "}
                 au cœur
@@ -158,7 +156,7 @@ export default function Apropos() {
           </div>
 
           <div className="apropos-head lg:col-span-4 lg:pt-8">
-            <p className="text-base leading-relaxed text-[#173D55]/75">
+            <p className="text-base leading-relaxed text-[#173D55]/80">
               {INTRO}
             </p>
           </div>
@@ -183,8 +181,7 @@ export default function Apropos() {
                 y2="0%"
               >
                 <stop offset="0%" stopColor="#173D55" />
-                <stop offset="50%" stopColor="#1A73E8" />
-                <stop offset="100%" stopColor="#0EA5E9" />
+                <stop offset="100%" stopColor="#2C7DA0" />
               </linearGradient>
             </defs>
 
@@ -200,7 +197,7 @@ export default function Apropos() {
           {/* Mobile vertical connecting line */}
           <div
             aria-hidden="true"
-            className="absolute bottom-8 left-7 top-6 w-0.5 bg-linear-to-b from-[#173D55]/30 via-[#1A73E8]/50 to-[#0EA5E9]/40 lg:hidden"
+            className="absolute bottom-8 left-7 top-6 w-0.5 bg-linear-to-b from-[#173D55]/30 via-[#2C7DA0]/50 to-[#2C7DA0]/20 lg:hidden"
           />
 
           {/* 4-Step Grid */}
@@ -221,10 +218,9 @@ export default function Apropos() {
 
                   {/* Step Content + Giant Watermark Number */}
                   <div className="apropos-step-content relative flex-1 pt-1 lg:mt-9 lg:w-full lg:pt-0 lg:text-left">
-                    {/* Giant subtle background number pushed cleanly above title */}
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-6 right-0 select-none bg-linear-to-b from-[#173D55]/15 to-transparent bg-clip-text text-8xl font-bold leading-none text-transparent lg:-top-11 lg:right-2"
+                      className="pointer-events-none absolute -top-6 right-0 select-none bg-linear-to-b from-[#173D55]/14 to-transparent bg-clip-text text-8xl font-bold leading-none text-transparent lg:-top-11 lg:right-2"
                     >
                       {index + 1}
                     </span>
@@ -238,10 +234,10 @@ export default function Apropos() {
                         {step.places.map((place) => (
                           <li
                             key={place}
-                            className="flex items-start gap-2 text-sm leading-relaxed text-[#173D55]/70"
+                            className="flex items-start gap-2 text-sm leading-relaxed text-[#173D55]/75"
                           >
                             <MapPin
-                              className="mt-0.5 size-3.5 shrink-0 text-[#1A73E8]"
+                              className="mt-0.5 size-3.5 shrink-0 text-[#2C7DA0]"
                               strokeWidth={2}
                               aria-hidden="true"
                             />
@@ -259,7 +255,7 @@ export default function Apropos() {
 
         {/* Bottom Hairline */}
         <div className="apropos-head mt-16 flex flex-col justify-between gap-4 border-t border-[#173D55]/10 pt-6 sm:flex-row sm:items-center lg:mt-20">
-          <p className="text-sm text-[#173D55]/75">
+          <p className="text-sm text-[#173D55]/80">
             <span className="font-semibold text-[#173D55]">
               Dr Bouchra El Berhichi
             </span>
@@ -269,7 +265,7 @@ export default function Apropos() {
 
           <a
             href={`tel:${PHONE_TEL}`}
-            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1A73E8] transition-colors duration-200 hover:text-[#173D55]"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#2C7DA0] transition-colors duration-200 hover:text-[#173D55]"
           >
             <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             <span>Prendre rendez-vous à Inezgane</span>

@@ -4,18 +4,17 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUp,
   ArrowUpRight,
-  Clock,
   MapPin,
   MessageCircle,
   Phone,
 } from "lucide-react";
-import logo from "../assets/logo.webp";
+import { LungsIcon } from "./Icons";
 import {
   ADDRESS_LINES,
-  HOURS,
   MAPS_DIRECTIONS,
   navLinks,
   PHONE_LABEL,
+  PHONE_TEL,
   WHATSAPP_MSG,
   WHATSAPP_NUMBER,
 } from "../utils/utils";
@@ -86,7 +85,7 @@ export default function Footer() {
             <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Prenez soin de votre santé respiratoire
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/70 sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">
               Consultations adultes &amp; enfants et examens sur place au cœur
               d&apos;Inezgane.
             </p>
@@ -94,7 +93,7 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={`tel:${PHONE_LABEL.replace(/\s+/g, "")}`}
+              href={`tel:${PHONE_TEL}`}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-sky px-6 text-sm font-semibold text-action-hover transition-colors duration-200 hover:bg-white"
             >
               <Phone className="size-4" strokeWidth={2} />
@@ -116,42 +115,45 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Main 4-Column Footer Content */}
+        {/* Clean 3-Column Footer Content */}
         <div className="mt-14 grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="footer-reveal lg:col-span-4">
+          {/* Brand Column (Legible Icon + Crisp White Wordmark) */}
+          <div className="footer-reveal lg:col-span-5">
             <a
               href="#accueil"
               aria-label="Dr Bouchra El Berhichi — Accueil"
-              className="inline-flex items-center rounded-full bg-white/95 px-5 py-1 shadow-sm"
+              className="inline-flex items-center gap-3.5"
             >
-              <img
-                src={logo}
-                alt="Dr Bouchra El Berhichi"
-                width="669"
-                height="373"
-                className="h-16 w-auto sm:h-20"
-              />
+              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white/10 text-accent-sky ring-1 ring-white/15">
+                <LungsIcon className="size-6" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-lg font-semibold tracking-tight text-white">
+                  Dr Bouchra El Berhichi
+                </p>
+                <p className="text-xs font-medium uppercase tracking-wider text-accent-sky">
+                  Pneumologie &amp; Allergologie
+                </p>
+              </div>
             </a>
 
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              Dr Bouchra El Berhichi vous accompagne avec une écoute attentive,
-              des examens respiratoires sur place et une prise en charge
-              personnalisée.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
+              Une écoute attentive, des examens respiratoires sur place et une
+              prise en charge adaptée à chaque patient.
             </p>
           </div>
 
           {/* Navigation Column */}
-          <div className="footer-reveal lg:col-span-2">
+          <div className="footer-reveal lg:col-span-3">
             <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-sky">
               Navigation
             </h4>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
-                    className="inline-flex text-sm text-white/75 transition-colors duration-200 hover:text-white"
+                    className="inline-flex text-sm text-white/80 transition-colors duration-200 hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -160,32 +162,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Opening Hours Column */}
-          <div className="footer-reveal lg:col-span-3">
-            <h4 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-sky">
-              <Clock className="size-3.5" />
-              Horaires
-            </h4>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {HOURS.map((item) => (
-                <li
-                  key={item.day}
-                  className="flex items-center justify-between gap-4 border-b border-white/8 pb-2 text-white/75 last:border-b-0"
-                >
-                  <span>{item.day}</span>
-                  <span className="font-semibold text-white">{item.time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Address & Map Link Column */}
-          <div className="footer-reveal lg:col-span-3">
+          <div className="footer-reveal lg:col-span-4">
             <h4 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-sky">
               <MapPin className="size-3.5" />
               Adresse du cabinet
             </h4>
-            <div className="mt-4 space-y-1 text-sm leading-relaxed text-white/75">
+            <div className="mt-4 space-y-1 text-sm leading-relaxed text-white/80">
               {ADDRESS_LINES.map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -204,7 +187,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Back to Top Bar */}
-        <div className="footer-reveal mt-8 flex flex-col items-center justify-between gap-4 text-xs text-white/55 sm:flex-row">
+        <div className="footer-reveal mt-8 flex flex-col items-center justify-between gap-4 text-xs text-white/65 sm:flex-row">
           <p>
             &copy; {new Date().getFullYear()} Dr Bouchra El Berhichi ·
             Pneumologie &amp; Allergologie, Inezgane. Tous droits réservés.
