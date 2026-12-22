@@ -77,19 +77,19 @@ export default function Specialites() {
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
         {/* centered title header */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="spec-header inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/60">
+          <div className="spec-header inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/70">
             <span className="size-1.5 rounded-full bg-[#2C7DA0]" />
             Spécialités médicales
           </div>
 
           <h2 className="spec-header mt-5 text-2xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
             Une prise en charge respiratoire
-            <span className="block text-[#173D55]/50">
+            <span className="block text-[#173D55]/70">
               et allergologique sur mesure
             </span>
           </h2>
 
-          <p className="spec-header mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#173D55]/70 sm:text-lg">
+          <p className="spec-header mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#173D55]/75 sm:text-lg">
             Du diagnostic précis aux examens fonctionnels sur place, chaque
             consultation vise à comprendre vos symptômes et soulager durablement
             votre souffle.
@@ -135,7 +135,7 @@ export default function Specialites() {
                         <Icon className="size-6" aria-hidden="true" />
                       </div>
 
-                      <span className="rounded-full bg-surface-ice px-3.5 py-1 text-xs font-semibold tracking-wider text-[#173D55]/50">
+                      <span className="rounded-full bg-surface-ice px-3.5 py-1 text-xs font-semibold tracking-wider text-[#173D55]/65">
                         0{index + 1}
                       </span>
                     </div>
@@ -144,20 +144,20 @@ export default function Specialites() {
                     <h3 className="mt-7 text-2xl font-semibold tracking-tight text-[#173D55] sm:text-3xl">
                       {spec.title}
                     </h3>
-                    <p className="mt-3 text-base leading-relaxed text-[#173D55]/75">
+                    <p className="mt-3 text-base leading-relaxed text-[#173D55]/80">
                       {spec.intro}
                     </p>
 
                     {/* pathologies pills */}
                     <div className="mt-7">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#173D55]/50">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#173D55]/65">
                         Motifs &amp; pathologies
                       </p>
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {spec.items.map((item) => (
                           <li
                             key={item}
-                            className="rounded-full border border-[#173D55]/8 bg-surface-ice px-3.5 py-1.5 text-sm font-medium text-[#173D55] transition-colors duration-200 hover:border-[#2C7DA0]/30 hover:bg-surface-tint"
+                            className="rounded-full border border-[#173D55]/10 bg-surface-ice px-3.5 py-1.5 text-sm font-medium text-[#173D55] transition-colors duration-200 hover:border-[#2C7DA0]/30 hover:bg-surface-tint"
                           >
                             {item}
                           </li>
@@ -168,7 +168,7 @@ export default function Specialites() {
 
                   {/* Exams nested bento sub-card */}
                   <div className="mt-8 rounded-2xl bg-surface-ice p-5 sm:p-6">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#173D55]/55">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#173D55]/70">
                       Examens réalisés au cabinet
                     </p>
                     <ul className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -192,12 +192,12 @@ export default function Specialites() {
             })}
           </div>
 
-          {/* Bottom 3-column Bento Strip */}
+          {/* Bottom 3-column Bento Strip (CNOM compliant wording) */}
           <div className="spec-mini-grid mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             {/* Soft blue highlight card */}
             <div className="spec-mini-card flex flex-col justify-between rounded-3xl bg-linear-to-br from-[#2C7DA0] to-[#173D55] p-6 text-white sm:p-7">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-white/75">
+                <span className="text-xs font-semibold uppercase tracking-wider text-white/80">
                   Plateau technique
                 </span>
                 <Sparkles className="size-4 text-accent-sky" />
@@ -206,7 +206,7 @@ export default function Specialites() {
                 <p className="text-3xl font-semibold tracking-tight">
                   Sur place
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/80">
+                <p className="mt-1.5 text-sm leading-relaxed text-white/85">
                   Bilan respiratoire et tests cutanés réalisés directement lors
                   de votre visite.
                 </p>
@@ -215,15 +215,16 @@ export default function Specialites() {
 
             {/* Clean white info card */}
             <div className="spec-mini-card flex flex-col justify-between rounded-3xl border border-[#173D55]/6 bg-white p-6 sm:p-7">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#173D55]/50">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#173D55]/65">
                 Approche médicale
               </span>
               <div className="mt-6">
-                <p className="text-3xl font-semibold tracking-tight text-[#173D55]">
-                  100% dédié
+                <p className="text-2xl font-semibold tracking-tight text-[#173D55] sm:text-3xl">
+                  Suivi personnalisé
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#173D55]/70">
-                  Des explications simples, un plan de traitement clair.
+                <p className="mt-1.5 text-sm leading-relaxed text-[#173D55]/75">
+                  Des explications simples, un plan de traitement clair et
+                  adapté.
                 </p>
               </div>
             </div>
@@ -234,8 +235,8 @@ export default function Specialites() {
               className="spec-mini-card group flex flex-col justify-between rounded-3xl bg-action-hover p-6 text-white transition-colors duration-300 hover:bg-[#173D55] sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-white/65">
-                  Consultation rapide
+                <span className="text-xs font-semibold uppercase tracking-wider text-white/75">
+                  Prise de rendez-vous
                 </span>
                 <span className="inline-flex size-9 items-center justify-center rounded-full bg-white/10 text-accent-sky transition-transform duration-300 group-hover:scale-110">
                   <Phone className="size-4" strokeWidth={1.75} />
@@ -246,7 +247,7 @@ export default function Specialites() {
                   <p className="text-xl font-semibold tracking-tight">
                     Appeler le cabinet
                   </p>
-                  <p className="mt-1 text-sm text-white/70">
+                  <p className="mt-1 text-sm text-white/80">
                     Adultes &amp; enfants sur RDV
                   </p>
                 </div>
