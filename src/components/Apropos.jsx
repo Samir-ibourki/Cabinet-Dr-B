@@ -120,12 +120,7 @@ export default function Apropos() {
       sectionRef,
     );
 
-    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
-
-    return () => {
-      clearTimeout(refreshId);
-      mm.revert();
-    };
+    return () => mm.revert();
   }, []);
 
   return (

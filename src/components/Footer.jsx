@@ -52,10 +52,7 @@ export default function Footer() {
       footerRef,
     );
 
-    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
-
     return () => {
-      clearTimeout(refreshId);
       mm.revert();
     };
   }, []);

@@ -60,12 +60,7 @@ export default function Specialites() {
       sectionRef,
     );
 
-    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
-
-    return () => {
-      clearTimeout(refreshId);
-      mm.revert();
-    };
+    return () => mm.revert();
   }, []);
 
   return (
@@ -192,7 +187,7 @@ export default function Specialites() {
             })}
           </div>
 
-          {/* Bottom 3-column Bento Strip (CNOM compliant wording) */}
+          {/* Bottom 3-column Bento Strip */}
           <div className="spec-mini-grid mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             {/* Soft blue highlight card */}
             <div className="spec-mini-card flex flex-col justify-between rounded-3xl bg-linear-to-br from-[#2C7DA0] to-[#173D55] p-6 text-white sm:p-7">
