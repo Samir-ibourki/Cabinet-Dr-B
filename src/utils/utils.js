@@ -145,20 +145,20 @@ export const respiratoryServices = [
 // A propos
 export const Steps = [
   {
-    title: "Formations complémentaires",
-    places: ["Université Paris Cité", "Université de Lille"],
-  },
-  {
-    title: "Formation en allergologie",
-    places: ["Université Paris-Sorbonne"],
-  },
-  {
     title: "Expérience hospitalière",
     places: [
       "CHU de Dakar",
       "CHU de Marrakech",
       "Hôpitaux du Sud-Ouest de France",
     ],
+  },
+  {
+    title: "Formation en allergologie",
+    places: ["Université Paris-Sorbonne"],
+  },
+  {
+    title: "Formations complémentaires",
+    places: ["Université Paris Cité", "Université de Lille"],
   },
   {
     title: "Activité en cabinet",
@@ -269,15 +269,15 @@ export const FAQS = [
 ];
 
 // Contact
-export const PHONE_LABEL = "+212 528332332";
-export const PHONE_TEL = "+212661289464";
-export const WHATSAPP_NUMBER = "+212661289464";
+export const PHONE_LABEL = "+212 5 28 33 23 32";
+export const PHONE_TEL = "+212528332332";
+export const WHATSAPP_NUMBER = "212661289464";
 export const WHATSAPP_MSG =
   "Bonjour, je souhaite prendre rendez-vous au cabinet du Dr El Berhichi.";
 
 export const ADDRESS_LINES = [
-  "Imm Alhouria N 45",
-  "En face souk Al Houria, 4eme etage (avec ascenceur), Inezgane",
+  "Imm. Al Houria, N° 45",
+  "En face du souk Al Houria, 4ème étage (avec ascenseur), Inezgane",
 ];
 
 export const HOURS = [

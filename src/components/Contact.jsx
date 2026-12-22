@@ -88,6 +88,7 @@ export default function Contact() {
       mm.revert();
     };
   }, []);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -119,21 +120,20 @@ export default function Contact() {
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
         {/* Outer Reference Container */}
         <div className="rounded-4xl border border-[#173D55]/6 bg-surface-ice p-5 sm:p-10 lg:p-14">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* left*/}
-            <div className="flex flex-col gap-7 lg:col-span-6">
+          {/* Top 2 Balanced Columns */}
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Headline + Sky-Blue Info Card */}
+            <div className="flex flex-col justify-between gap-7 lg:col-span-6">
               <div>
                 <div className="contact-left inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/60">
                   <span className="size-2 rounded-full bg-[#2C7DA0]" />
                   Contact &amp; Localisation
                 </div>
 
-                {/* head*/}
                 <h2 className="contact-left mt-4 text-3xl font-semibold leading-[1.15] tracking-tight text-[#173D55] sm:text-5xl lg:text-[3.25rem]">
                   À votre écoute pour{" "}
                   <span className="relative inline-block whitespace-nowrap">
                     votre souffle
-                    {/* Hand-drawn underline accent like reference */}
                     <svg
                       viewBox="0 0 220 16"
                       fill="none"
@@ -157,9 +157,8 @@ export default function Contact() {
                 </p>
               </div>
 
-              {/* ky-blue */}
+              {/* Sky-Blue Card */}
               <div className="contact-left relative overflow-hidden rounded-3xl bg-surface-sky p-6 sm:p-7">
-                {/* Subtle decorative background circles */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-10 -right-10 size-40 rounded-full bg-white/35"
@@ -233,33 +232,10 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
-
-              {/* location */}
-              <div className="contact-map relative overflow-hidden rounded-3xl border border-[#173D55]/10 bg-white shadow-xs">
-                <div className="relative h-56 w-full sm:h-64">
-                  <iframe
-                    title="Localisation du cabinet Dr Bouchra El Berhichi à Inezgane"
-                    src={MAPS_EMBED_SRC}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="size-full border-0"
-                  />
-
-                  <a
-                    href={MAPS_DIRECTIONS}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute bottom-3 right-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#173D55] px-4 text-xs font-semibold text-white shadow-lg transition-colors duration-200 hover:bg-[#2C7DA0]"
-                  >
-                    <Navigation className="size-3.5" strokeWidth={2} />
-                    Itinéraire Google Maps
-                  </a>
-                </div>
-              </div>
             </div>
 
-            {/* right col*/}
-            <div className="contact-form rounded-3xl border border-[#173D55]/6 bg-white p-6 shadow-xs sm:p-8 lg:col-span-6 lg:p-10">
+            {/* Right Column: Form Card */}
+            <div className="contact-form flex flex-col justify-between rounded-3xl border border-[#173D55]/6 bg-white p-6 shadow-xs sm:p-8 lg:col-span-6 lg:p-10">
               <div className="mb-6">
                 <h3 className="text-xl font-semibold tracking-tight text-[#173D55] sm:text-2xl">
                   Envoyer un message
@@ -270,7 +246,7 @@ export default function Contact() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -286,7 +262,7 @@ export default function Contact() {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Votre nom et prénom"
-                    className="mt-2 h-12 w-full rounded-full border border-[#173D55]/12 bg-[#FAFCFD] px-5 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
+                    className="mt-1.5 h-11 w-full rounded-full border border-[#173D55]/12 bg-[#FAFCFD] px-5 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
                   />
                 </div>
 
@@ -305,7 +281,7 @@ export default function Contact() {
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="Ex : 06 61 28 94 64"
-                    className="mt-2 h-12 w-full rounded-full border border-[#173D55]/12 bg-[#FAFCFD] px-5 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
+                    className="mt-1.5 h-11 w-full rounded-full border border-[#173D55]/12 bg-[#FAFCFD] px-5 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
                   />
                 </div>
 
@@ -323,7 +299,7 @@ export default function Contact() {
                     value={form.subject}
                     onChange={handleChange}
                     placeholder="Consultation, spirométrie, tests allergologiques..."
-                    className="mt-2 h-12 w-full rounded-full border border-[#173D55]/12 bg-[#FAFCFD] px-5 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
+                    className="mt-1.5 h-11 w-full rounded-full border border-[#173D55]/12 bg-[#FAFCFD] px-5 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
                   />
                 </div>
 
@@ -337,22 +313,45 @@ export default function Contact() {
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={5}
+                    rows={4}
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Précisez vos disponibilités ou votre question..."
-                    className="mt-2 w-full resize-none rounded-2xl border border-[#173D55]/12 bg-[#FAFCFD] p-5 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
+                    className="mt-1.5 w-full resize-none rounded-2xl border border-[#173D55]/12 bg-[#FAFCFD] p-4 text-sm text-[#173D55] placeholder:text-[#173D55]/40 focus:border-[#2C7DA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2C7DA0]/15"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#173D55] px-7 text-sm font-semibold text-white shadow-md shadow-[#173D55]/15 transition-colors duration-200 hover:bg-action-hover"
+                  className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#173D55] px-7 text-sm font-semibold text-white shadow-md shadow-[#173D55]/15 transition-colors duration-200 hover:bg-action-hover"
                 >
                   <Send className="size-4" strokeWidth={2} />
                   Envoyer le message sur WhatsApp
                 </button>
               </form>
+            </div>
+          </div>
+
+          {/* Full-Width Bottom Google Map (zero empty gap + unobstructed attribution) */}
+          <div className="contact-map relative mt-8 overflow-hidden rounded-3xl border border-[#173D55]/10 bg-white shadow-xs lg:mt-10">
+            <div className="relative h-64 w-full sm:h-72">
+              <iframe
+                title="Localisation du cabinet Dr Bouchra El Berhichi à Inezgane"
+                src={MAPS_EMBED_SRC}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="size-full border-0"
+              />
+
+              <a
+                href={MAPS_DIRECTIONS}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute right-3 top-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#173D55] px-4 text-xs font-semibold text-white shadow-lg transition-colors duration-200 hover:bg-[#2C7DA0]"
+              >
+                <Navigation className="size-3.5" strokeWidth={2} />
+                Itinéraire Google Maps
+              </a>
             </div>
           </div>
         </div>

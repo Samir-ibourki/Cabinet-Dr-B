@@ -223,8 +223,7 @@ export default function Specialites() {
                   100% dédié
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#173D55]/70">
-                  Des explications simples, un plan de traitement clair et un
-                  suivi personnalisé.
+                  Des explications simples, un plan de traitement clair.
                 </p>
               </div>
             </div>

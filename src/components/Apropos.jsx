@@ -137,7 +137,7 @@ export default function Apropos() {
       className="relative overflow-hidden bg-canvas py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-16">
-        {/* Top Row: Left Headline + Subtle Watermark / Intro */}
+        {/* Top Row: Left Headline + Intro */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="apropos-head inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#173D55]/55">
@@ -203,7 +203,7 @@ export default function Apropos() {
             className="absolute bottom-8 left-7 top-6 w-0.5 bg-linear-to-b from-[#173D55]/30 via-[#1A73E8]/50 to-[#0EA5E9]/40 lg:hidden"
           />
 
-          {/* 4-Step Grid (Stepped on desktop, vertical timeline on mobile) */}
+          {/* 4-Step Grid */}
           <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-0">
             {Steps.map((step, index) => {
               const Icon = STEP_ICONS[index] || Building2;
@@ -220,11 +220,11 @@ export default function Apropos() {
                   </div>
 
                   {/* Step Content + Giant Watermark Number */}
-                  <div className="apropos-step-content relative flex-1 pt-1 lg:mt-8 lg:w-full lg:pt-0 lg:text-left">
-                    {/* Giant subtle background number */}
+                  <div className="apropos-step-content relative flex-1 pt-1 lg:mt-9 lg:w-full lg:pt-0 lg:text-left">
+                    {/* Giant subtle background number pushed cleanly above title */}
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-5 right-0 select-none bg-linear-to-b from-[#173D55]/12 to-transparent bg-clip-text text-8xl font-bold leading-none text-transparent lg:-top-8 lg:right-2"
+                      className="pointer-events-none absolute -top-6 right-0 select-none bg-linear-to-b from-[#173D55]/15 to-transparent bg-clip-text text-8xl font-bold leading-none text-transparent lg:-top-11 lg:right-2"
                     >
                       {index + 1}
                     </span>
@@ -257,7 +257,7 @@ export default function Apropos() {
           </div>
         </div>
 
-        {/* Bottom Hairline*/}
+        {/* Bottom Hairline */}
         <div className="apropos-head mt-16 flex flex-col justify-between gap-4 border-t border-[#173D55]/10 pt-6 sm:flex-row sm:items-center lg:mt-20">
           <p className="text-sm text-[#173D55]/75">
             <span className="font-semibold text-[#173D55]">

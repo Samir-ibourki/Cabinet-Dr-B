@@ -16,7 +16,6 @@ import {
   MAPS_DIRECTIONS,
   navLinks,
   PHONE_LABEL,
-  PHONE_TEL,
   WHATSAPP_MSG,
   WHATSAPP_NUMBER,
 } from "../utils/utils";
@@ -95,7 +94,7 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={`tel:${PHONE_TEL}`}
+              href={`tel:${PHONE_LABEL.replace(/\s+/g, "")}`}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-sky px-6 text-sm font-semibold text-action-hover transition-colors duration-200 hover:bg-white"
             >
               <Phone className="size-4" strokeWidth={2} />
