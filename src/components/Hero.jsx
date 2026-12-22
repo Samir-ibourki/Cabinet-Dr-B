@@ -7,7 +7,7 @@ import {
   Stethoscope,
   Wind,
 } from "lucide-react";
-import bg from "../assets/bg.webp";
+import bg from "/bg.webp";
 import { PHONE_TEL } from "../utils/utils";
 
 const HIGHLIGHTS = [
@@ -38,8 +38,8 @@ export default function Hero() {
           .from(
             ".hero-stagger",
             {
-              y: 28,
-              opacity: 0,
+              y: 16,
+
               stagger: 0.12,
               clearProps: "all",
             },
