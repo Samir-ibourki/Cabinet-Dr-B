@@ -277,7 +277,7 @@ export const WHATSAPP_MSG =
 
 export const ADDRESS_LINES = [
   "Imm. Al Houria, N° 45",
-  "En face du souk Al Houria, 4ème étage (avec ascenseur), Inezgane",
+  "En face du souk Al Houria, 4ème étage (avec ascenseur), Inezgane à proximité d'Agadir ",
 ];
 
 export const HOURS = [

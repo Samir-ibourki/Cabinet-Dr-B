@@ -81,10 +81,7 @@ export default function Contact() {
       sectionRef,
     );
 
-    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
-
     return () => {
-      clearTimeout(refreshId);
       mm.revert();
     };
   }, []);

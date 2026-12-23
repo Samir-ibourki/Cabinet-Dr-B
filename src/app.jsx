@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import SplashScreen from "./components/SplashScreen";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 
@@ -12,6 +13,7 @@ const Footer = lazy(() => import("./components/Footer"));
 export default function App() {
   return (
     <>
+      <SplashScreen />
       <Navbar />
       <main>
         <Hero />
