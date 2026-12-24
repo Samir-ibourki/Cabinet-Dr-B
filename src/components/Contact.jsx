@@ -28,6 +28,7 @@ function buildWhatsAppUrl(text) {
 
 export default function Contact() {
   const sectionRef = useRef(null);
+  const [mapLoaded, setMapLoaded] = useState(false);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -329,22 +330,40 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Full-Width Bottom Google Map (zero empty gap + unobstructed attribution) */}
+          {/* Full-Width Bottom Google Map with Skeleton */}
           <div className="contact-map relative mt-8 overflow-hidden rounded-3xl border border-[#173D55]/10 bg-white shadow-xs lg:mt-10">
             <div className="relative h-64 w-full sm:h-72">
+              {!mapLoaded && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 animate-pulse bg-surface-tint/80 text-[#173D55]/60"
+                >
+                  <MapPin
+                    className="size-7 text-[#2C7DA0]"
+                    strokeWidth={1.75}
+                  />
+                  <span className="text-xs font-medium tracking-wide">
+                    Chargement de la carte…
+                  </span>
+                </div>
+              )}
+
               <iframe
                 title="Localisation du cabinet Dr Bouchra El Berhichi à Inezgane"
                 src={MAPS_EMBED_SRC}
                 loading="lazy"
+                onLoad={() => setMapLoaded(true)}
                 referrerPolicy="no-referrer-when-downgrade"
-                className="size-full border-0"
+                className={`size-full border-0 transition-opacity duration-500 ${
+                  mapLoaded ? "opacity-100" : "opacity-0"
+                }`}
               />
 
               <a
                 href={MAPS_DIRECTIONS}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute right-3 top-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#173D55] px-4 text-xs font-semibold text-white shadow-lg transition-colors duration-200 hover:bg-[#2C7DA0]"
+                className="absolute right-3 top-3 z-20 inline-flex h-10 items-center gap-2 rounded-full bg-[#173D55] px-4 text-xs font-semibold text-white shadow-lg transition-colors duration-200 hover:bg-[#2C7DA0]"
               >
                 <Navigation className="size-3.5" strokeWidth={2} />
                 Itinéraire Google Maps

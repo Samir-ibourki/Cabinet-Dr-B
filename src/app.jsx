@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import SplashScreen from "./components/SplashScreen";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import SectionSkeleton from "./components/SectionSkeleton";
 
 const Specialites = lazy(() => import("./components/Specialites"));
 const Apropos = lazy(() => import("./components/Apropos"));
@@ -17,7 +18,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Suspense fallback={null}>
+        <Suspense fallback={<SectionSkeleton />}>
           <Specialites />
           <Apropos />
           <Cabinet />
