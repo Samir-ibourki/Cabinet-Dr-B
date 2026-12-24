@@ -13,6 +13,11 @@ export default function Cabinet() {
   const sectionRef = useRef(null);
   const modalRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(null);
+  const [loadedMap, setLoadedMap] = useState({});
+
+  const markLoaded = (key) => {
+    setLoadedMap((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+  };
 
   // GSAP
   useEffect(() => {
@@ -91,40 +96,62 @@ export default function Cabinet() {
 
   const activePhoto = activeIndex !== null ? CABINET_PHOTOS[activeIndex] : null;
 
-  const renderCard = (item, index) => (
-    <button
-      key={item.id}
-      type="button"
-      onClick={() => setActiveIndex(index)}
-      className="cabinet-grid-item group relative aspect-16/10 w-full overflow-hidden rounded-3xl bg-surface-ice text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173D55]"
-    >
-      <img
-        src={item.image}
-        alt={item.title}
-        loading="lazy"
-        className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-      />
+  const renderCard = (item, index) => {
+    const isLoaded = Boolean(loadedMap[item.id]);
 
-      {/* Bottom gradient overlay matching reference */}
-      <div
-        className={`absolute inset-0 bg-linear-to-t ${item.overlay} transition-opacity duration-300`}
-      />
+    return (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => setActiveIndex(index)}
+        className="cabinet-grid-item group relative aspect-16/10 w-full overflow-hidden rounded-3xl bg-surface-ice text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173D55]"
+      >
+        {/* Image Loading Skeleton */}
+        {!isLoaded && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 animate-pulse bg-linear-to-r from-[#E6F1F6] via-[#F4F7F9] to-[#E6F1F6]"
+          />
+        )}
 
-      {/* Caption + circular white arrow button */}
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-7">
-        <h3 className="max-w-xs text-lg font-medium leading-snug text-white sm:text-xl">
-          {item.title}
-        </h3>
+        <img
+          ref={(el) => {
+            if (el?.complete) markLoaded(item.id);
+          }}
+          src={item.image}
+          alt={item.title}
+          loading="lazy"
+          onLoad={() => markLoaded(item.id)}
+          onError={() => markLoaded(item.id)}
+          className={`size-full object-cover object-center transition-[transform,opacity] duration-700 ease-out group-hover:scale-105 ${
+            isLoaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
 
-        <span
-          aria-hidden="true"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-[#173D55] shadow-md transition-transform duration-300 group-hover:translate-x-0.5 group-hover:scale-105"
-        >
-          <ChevronRight className="size-5" strokeWidth={2} />
-        </span>
-      </div>
-    </button>
-  );
+        {/* Bottom gradient overlay matching reference */}
+        <div
+          className={`absolute inset-0 bg-linear-to-t ${item.overlay} transition-opacity duration-300`}
+        />
+
+        {/* Caption + circular white arrow button */}
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-7">
+          <h3 className="max-w-xs text-lg font-medium leading-snug text-white sm:text-xl">
+            {item.title}
+          </h3>
+
+          <span
+            aria-hidden="true"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-[#173D55] shadow-md transition-transform duration-300 group-hover:translate-x-0.5 group-hover:scale-105"
+          >
+            <ChevronRight className="size-5" strokeWidth={2} />
+          </span>
+        </div>
+      </button>
+    );
+  };
+
+  const modalKey = activePhoto ? `modal-${activePhoto.id}` : null;
+  const isModalLoaded = modalKey ? Boolean(loadedMap[modalKey]) : false;
 
   return (
     <section
@@ -153,11 +180,9 @@ export default function Cabinet() {
 
         {/* 2x2 Reference Grid */}
         <div className="cabinet-grid mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-16">
-          {/* Row 1: Two Photo Cards */}
           {renderCard(FEATURED_CARDS[0], 0)}
           {renderCard(FEATURED_CARDS[1], 1)}
 
-          {/* Row 2 Left: Clean Text & Pill CTA Block (exact reference placement) */}
           <div className="cabinet-grid-item flex flex-col justify-center py-4 md:pr-8 lg:py-8">
             <p className="max-w-md text-xl font-medium leading-relaxed tracking-tight text-[#173D55] sm:text-2xl">
               Le cabinet du Dr Bouchra El Berhichi réunit accueil attentif et
@@ -183,12 +208,11 @@ export default function Cabinet() {
             </div>
           </div>
 
-          {/* Row 2 Right: Third Photo Card */}
           {renderCard(FEATURED_CARDS[2], 2)}
         </div>
       </div>
 
-      {/* Lightbox Gallery Modal for all 4 real photos */}
+      {/* Lightbox Gallery Modal */}
       {activePhoto && (
         <div
           role="dialog"
@@ -202,7 +226,6 @@ export default function Cabinet() {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl"
           >
-            {/* Close button */}
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
@@ -212,15 +235,28 @@ export default function Cabinet() {
               <X className="size-5" />
             </button>
 
-            {/* Image container */}
             <div className="relative aspect-16/10 w-full bg-action-hover">
+              {!isModalLoaded && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 animate-pulse bg-[#173D55]/50"
+                />
+              )}
+
               <img
+                key={activePhoto.id}
+                ref={(el) => {
+                  if (el?.complete && modalKey) markLoaded(modalKey);
+                }}
                 src={activePhoto.image}
                 alt={activePhoto.title}
-                className="size-full object-contain sm:object-cover"
+                onLoad={() => modalKey && markLoaded(modalKey)}
+                onError={() => modalKey && markLoaded(modalKey)}
+                className={`size-full object-contain transition-opacity duration-300 sm:object-cover ${
+                  isModalLoaded ? "opacity-100" : "opacity-0"
+                }`}
               />
 
-              {/* Prev / Next arrows */}
               <button
                 type="button"
                 onClick={() =>
@@ -248,7 +284,6 @@ export default function Cabinet() {
               </button>
             </div>
 
-            {/* Caption + thumbnail indicators */}
             <div className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
               <div>
                 <h3 className="text-lg font-semibold text-[#173D55]">
