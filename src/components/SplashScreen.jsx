@@ -3,131 +3,130 @@ import gsap from "gsap";
 
 export default function SplashScreen({ onComplete }) {
   const containerRef = useRef(null);
-  const counterRef = useRef(null);
   const onCompleteRef = useRef(onComplete);
+  const completedRef = useRef(false);
+
+  const [done, setDone] = useState(() => {
+    if (typeof window === "undefined") return false;
+
+    try {
+      return (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        sessionStorage.getItem("splash_seen") === "1"
+      );
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
 
-  const [done, setDone] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      Boolean(sessionStorage.getItem("splash_seen"))
-    );
-  });
-
   useEffect(() => {
-    if (done) {
+    const complete = () => {
+      if (completedRef.current) return;
+
+      completedRef.current = true;
+      document.body.style.overflow = "";
       onCompleteRef.current?.();
+    };
+
+    if (done) {
+      complete();
       return;
     }
 
-    sessionStorage.setItem("splash_seen", "1");
+    try {
+      sessionStorage.setItem("splash_seen", "1");
+    } catch {
+      // Continue without session storage.
+    }
+
     document.body.style.overflow = "hidden";
 
     const ctx = gsap.context(() => {
-      const paths = gsap.utils.toArray(".splash-lung-path");
-      paths.forEach((p) => {
-        const len = p.getTotalLength();
-        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-      });
+      const lungPaths = gsap.utils.toArray(".splash-lung-path");
 
-      const counter = { value: 0 };
+      lungPaths.forEach((path) => {
+        const length = path.getTotalLength();
+
+        gsap.set(path, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+      });
 
       const tl = gsap.timeline({
         onComplete: () => {
-          document.body.style.overflow = "";
           setDone(true);
-          onCompleteRef.current?.();
+          complete();
         },
       });
 
-      // 1. Draw lungs SVG + counter 00 -> 100 in parallel
-      tl.to(paths, {
-        strokeDashoffset: 0,
-        duration: 0.95,
-        stagger: 0.08,
-        ease: "power2.inOut",
-      })
+      // Background starts 100% opaque immediately (no Hero flash underneath!)
+      tl.fromTo(
+        ".splash-emblem",
+        { scale: 0.65, opacity: 0, rotate: -8 },
+        {
+          scale: 1,
+          opacity: 1,
+          rotate: 0,
+          duration: 0.8,
+          ease: "back.out(1.6)",
+        },
+        0.1,
+      )
         .to(
-          counter,
+          ".splash-lung-path",
           {
-            value: 100,
-            duration: 1.25,
-            ease: "power2.inOut",
-            onUpdate: () => {
-              if (counterRef.current) {
-                counterRef.current.textContent = String(
-                  Math.round(counter.value),
-                ).padStart(2, "0");
-              }
-            },
-          },
-          0,
-        )
-        .to(
-          ".splash-progress-bar",
-          {
-            scaleX: 1,
-            duration: 1.25,
+            strokeDashoffset: 0,
+            duration: 0.95,
+            stagger: 0.08,
             ease: "power2.inOut",
           },
-          0,
+          0.15,
         )
-        // 2. Masked text reveal
-        .from(
-          ".splash-reveal-line",
+        .fromTo(
+          ".splash-title",
+          { y: 60, opacity: 0, clipPath: "inset(0 0 100% 0)" },
           {
-            yPercent: 115,
-            duration: 0.75,
-            stagger: 0.1,
+            y: 0,
+            opacity: 1,
+            clipPath: "inset(0 0 0% 0)",
+            duration: 0.9,
+            stagger: 0.08,
             ease: "power4.out",
           },
-          0.3,
+          0.65,
         )
-        // 3. Subtle breath pulse on lungs emblem
-        .to(
-          ".splash-emblem",
-          {
-            scale: 1.07,
-            duration: 0.32,
-            yoyo: true,
-            repeat: 1,
-            ease: "sine.inOut",
-          },
-          0.95,
+        .fromTo(
+          ".splash-accent",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.65, ease: "power3.inOut" },
+          1.15,
         )
-        // 4. Fade out center content cleanly before curtain lifts
-        .to(
-          ".splash-content",
-          {
-            y: -24,
-            opacity: 0,
-            duration: 0.4,
-            ease: "power2.in",
-          },
-          1.45,
+        .fromTo(
+          ".splash-subtitle",
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
+          1.25,
         )
-        // 5. Awwwards dual-curtain wipe upward
+        .to({}, { duration: 0.4 })
+        .to(".splash-content", {
+          scale: 1.03,
+          opacity: 0,
+          duration: 0.4,
+          ease: "power2.in",
+        })
         .to(
-          ".splash-curtain-main",
+          ".splash-background",
           {
             yPercent: -100,
             duration: 0.85,
             ease: "expo.inOut",
           },
-          1.62,
-        )
-        .to(
-          ".splash-curtain-accent",
-          {
-            yPercent: -100,
-            duration: 0.85,
-            ease: "expo.inOut",
-          },
-          1.72,
+          "<0.1",
         );
     }, containerRef);
 
@@ -143,73 +142,73 @@ export default function SplashScreen({ onComplete }) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-100 overflow-hidden"
+      className="fixed inset-0 z-100 overflow-hidden"
     >
-      {/* Secondary trailing accent curtain */}
-      <div className="splash-curtain-accent absolute inset-0 bg-[#2C7DA0]" />
+      <div className="splash-background absolute inset-0 flex items-center justify-center bg-[#0B1720] text-white">
+        {/* Ambient light */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 size-[min(85vw,700px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3D8CA0]/10 blur-[120px]" />
 
-      {/* Main deep-navy curtain */}
-      <div className="splash-curtain-main absolute inset-0 flex flex-col justify-between bg-action-hover px-6 py-8 text-white sm:px-12 sm:py-10">
-        {/* Ambient radial glow */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 size-105 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2C7DA0]/20 blur-3xl" />
+        {/* Top location */}
+        <div className="splash-content absolute left-0 right-0 top-0 flex items-center justify-between px-6 py-7 sm:px-12 sm:py-10">
+          <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/45 sm:text-xs">
+            Inezgane · Maroc
+          </span>
 
-        {/* Top Bar */}
-        <div className="splash-content relative z-10 flex items-center justify-between text-xs font-medium uppercase tracking-[0.22em] text-accent-sky/80">
-          <span>Inezgane · Maroc</span>
-          <span>Cabinet Médical</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/45 sm:text-xs">
+            Cabinet médical
+          </span>
         </div>
 
-        {/* Centerpiece: Animated Lungs + Masked Typography */}
-        <div className="splash-content relative z-10 mx-auto flex flex-col items-center text-center">
-          <div className="splash-emblem mb-7 flex size-24 items-center justify-center rounded-3xl border border-white/12 bg-white/5 shadow-2xl backdrop-blur-md sm:size-28">
+        {/* Main identity */}
+        <div className="splash-content relative z-10 flex w-full flex-col items-center px-5 text-center">
+          <div className="splash-emblem mb-9 flex size-20 items-center justify-center opacity-0 sm:size-24">
             <svg
-              viewBox="0 0 24 24"
+              viewBox="0 0 48 48"
               fill="none"
+              className="size-full"
               stroke="#A8D5E5"
-              strokeWidth={1.6}
+              strokeWidth="1.15"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="size-12 sm:size-14"
             >
-              <path className="splash-lung-path" d="M12 3v7" />
-              <path className="splash-lung-path" d="M12 10l-3.8 2.8" />
-              <path className="splash-lung-path" d="M12 10l3.8 2.8" />
+              <path className="splash-lung-path" d="M24 5V19" />
+              <path className="splash-lung-path" d="M24 16L19 22" />
+              <path className="splash-lung-path" d="M24 16L29 22" />
               <path
                 className="splash-lung-path"
-                d="M9 6.5C7 6.5 4.2 8.5 3.6 13c-.5 3.6.3 6.5 2.6 7.3 1.8.6 3.5-.3 3.8-2.2V8.2c0-1-.4-1.7-1-1.7Z"
+                d="M19 12C13 12 7 20 6 30C5 37 9 42 14 41C19 40 20 34 20 29V16C20 13 19 12 19 12Z"
               />
               <path
                 className="splash-lung-path"
-                d="M15 6.5c2 0 4.8 2 5.4 6.5.5 3.6-.3 6.5-2.6 7.3-1.8.6-3.5-.3-3.8-2.2V8.2c0-1 .4-1.7 1-1.7Z"
+                d="M29 12C35 12 41 20 42 30C43 37 39 42 34 41C29 40 28 34 28 29V16C28 13 29 12 29 12Z"
               />
             </svg>
           </div>
 
           <div className="overflow-hidden">
-            <p className="splash-reveal-line text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-              Dr Bouchra El Berhichi
+            <p className="splash-title text-4xl font-semibold tracking-[-0.055em] opacity-0 sm:text-6xl lg:text-7xl">
+              Dr Bouchra
             </p>
           </div>
 
-          <div className="mt-3 overflow-hidden">
-            <p className="splash-reveal-line text-xs font-semibold uppercase tracking-[0.26em] text-accent-sky sm:text-sm">
-              Pneumologie &amp; Allergologie
+          <div className="overflow-hidden">
+            <p className="splash-title mt-1 text-3xl font-light tracking-[-0.035em] text-white/75 opacity-0 sm:text-5xl lg:text-6xl">
+              El Berhichi
             </p>
           </div>
+
+          <div className="splash-accent mt-7 h-px w-16 origin-center scale-x-0 bg-[#3D8CA0]" />
+
+          <p className="splash-subtitle mt-5 text-[10px] font-medium uppercase tracking-[0.3em] text-accent-sky opacity-0 sm:text-xs">
+            Pneumologie &amp; Allergologie
+          </p>
         </div>
 
-        {/* Bottom Progress Hairline & Counter */}
-        <div className="splash-content relative z-10 flex items-end justify-between gap-6">
-          <div className="h-px flex-1 overflow-hidden bg-white/15">
-            <div className="splash-progress-bar h-full w-full origin-left scale-x-0 bg-linear-to-r from-[#2C7DA0] to-[#A8D5E5]" />
-          </div>
-
-          <div className="flex items-baseline gap-0.5 font-semibold tabular-nums text-accent-sky">
-            <span ref={counterRef} className="text-2xl sm:text-3xl">
-              00
-            </span>
-            <span className="text-xs opacity-70">%</span>
-          </div>
+        {/* Bottom signature */}
+        <div className="splash-content absolute bottom-0 left-0 right-0 flex justify-center px-6 py-8">
+          <span className="text-[9px] font-medium uppercase tracking-[0.35em] text-white/30">
+            Votre santé respiratoire
+          </span>
         </div>
       </div>
     </div>
